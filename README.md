@@ -1,27 +1,30 @@
 # Iris Flower Classification
 
-A beginner-friendly machine-learning project that classifies Iris flowers into one of three species using the built-in Iris dataset from scikit-learn and a Random Forest classifier.
+A reproducible machine-learning project that classifies Iris flowers into three species using the built-in Iris dataset from scikit-learn and a Random Forest classifier.
 
 ## Project workflow
 
 1. Load the Iris dataset from scikit-learn.
-2. Separate the input features and target labels.
-3. Split the data into training and test sets.
-4. Train a Random Forest classifier.
-5. Predict the species labels for the test set.
-6. Calculate test-set accuracy.
+2. Split the observations into stratified training and test sets.
+3. Train a Random Forest classifier with a fixed random seed.
+4. Evaluate predictions with accuracy and a classification report.
+5. Save a confusion matrix and feature-importance chart.
 
 ## Tech stack
 
-- Python
-- scikit-learn
+Python · pandas · scikit-learn · Matplotlib
 
-## Repository contents
+## Project structure
 
-| File | Description |
+| File / folder | Purpose |
 |---|---|
-| `iris_classification.py` | Complete training and evaluation script |
-| `iris_output.png..png` | Saved project output image |
+| `iris_classification.py` | Reproducible training and evaluation script |
+| `requirements.txt` | Python dependencies |
+| `outputs/confusion_matrix.png` | Generated confusion matrix |
+| `outputs/feature_importance.png` | Generated feature-importance chart |
+| `iris_output.png..png` | Previously committed output image |
+
+The `outputs/` charts are generated when you run the script.
 
 ## Run locally
 
@@ -43,26 +46,22 @@ Activate the environment:
 source .venv/bin/activate
 ```
 
-Install scikit-learn and run:
+Install dependencies and run:
 
 ```bash
-pip install scikit-learn
+pip install -r requirements.txt
 python iris_classification.py
 ```
 
-## Result
+## Evaluation
 
-The existing project notes report an accuracy of **1.00** for the recorded train/test run. The script currently uses a 20% test split with `random_state=42`, but the Random Forest itself does not yet set a random seed. For reproducible results, set `random_state=42` in `RandomForestClassifier` and report a confusion matrix and classification report as well.
+The script prints test accuracy and a per-class precision, recall, and F1-score report. It also saves:
 
-## Future improvements
+- A confusion matrix to inspect correct and incorrect classifications.
+- A feature-importance chart showing the relative contribution of the four measurements in the fitted Random Forest.
 
-- Add `random_state` to the classifier for reproducibility.
-- Include a confusion matrix and precision, recall, and F1-score.
-- Visualize feature distributions and feature importance.
-- Add a `requirements.txt` file.
-- Explain the three Iris classes and the four input measurements.
+The train/test split is stratified and uses `random_state=42`; the classifier also uses a fixed random seed for reproducibility.
 
 ## Author
 
-**Bhoomi Jain**  
-GitHub: [@bhoomi990](https://github.com/bhoomi990)
+**Bhoomi Jain** · [GitHub](https://github.com/bhoomi990)
